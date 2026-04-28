@@ -1,0 +1,18 @@
+﻿{% if messages %}
+    {% for message in messages %}
+        <div style="max-width: 900px; margin: 16px auto 0; padding: 12px 16px; border-radius: 12px; background: #ecfdf3; color: #166534; font-family: Arial, sans-serif;">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div style="max-width: 700px; margin: 40px auto; font-family: Arial, sans-serif; text-align: center;">
+    <div style="background:#fff; border:1px solid #eadfce; border-radius:20px; padding:32px; box-shadow:0 18px 40px rgba(31, 41, 55, 0.08);">
+        <h1 style="margin-top:0;">Order Placed Successfully</h1>
+        <p style="color:#6b7280;">Your order has been confirmed and sent to the restaurant.</p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:24px;">
+            <a href="/" style="padding:12px 18px; border-radius:12px; background:#111827; color:#fff; text-decoration:none; font-weight:700;">Go Home</a>
+            <a href="{% url 'orders' %}" style="padding:12px 18px; border-radius:12px; background:#f3f4f6; color:#111827; text-decoration:none; font-weight:700;">View Orders</a>
+        </div>
+    </div>
+</div>

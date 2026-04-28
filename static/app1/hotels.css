@@ -108,8 +108,7 @@ body {
 
 /* main background image of venue */
 .bg{
-    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 30%, rgba(0,0,0,0) 100%),
-    url("../app1/images/kausikbg.jpg");
+    
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -227,7 +226,6 @@ body {
 
 /* chowmien */
 .ch1{
-    background: url("../app1/images/chowmien/vegch.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

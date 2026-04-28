@@ -1,0 +1,242 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static 'app1/hotels.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+<title>hotel_detail</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{% static 'app1/images/logo.png' %}" alt="logo">
+        </div>
+
+        <section class="search">
+            <div class="search-box">
+                <input type="text" placeholder="Search for food items...">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </section>
+
+        <div class="auth">
+            {% if username %}
+                <div style="display: flex;">
+                    <a href="{% url 'cart' %}" style="margin-left:20px;">Cart</a>
+                    <div class="user" style="display:flex; gap:10px; margin-right:20px; align-items:center; flex-direction:column; margin-bottom:5px;">
+                        <i class="ri-user-fill" style="border:1px solid rgb(210, 210, 210); padding:10px; border-radius:50%; background-color:rgb(224, 224, 224); font-size:10px;"></i>
+                        <p style="font-family: Arial, Helvetica, sans-serif;">{{ username }}</p>
+                    </div>
+                    <a href="{% url 'logout' %}" class="login" style="font-size:large; text-decoration:none; margin-right:-20px; border-radius:10px; padding:5px 20px; height:40px; margin-top:10px;">Logout</a>
+                </div>
+            {% else %}
+                <a href="{% url 'login' %}" class="login" style="font-size:large; text-decoration:none; border-radius:10px; padding:10px 50px;">Login</a>
+                <a href="{% url 'register' %}" class="register" style="font-size:large; text-decoration:none; margin-right:-20px; border-radius:10px; padding:10px 50px;">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <section class="bgimg">
+        <div class="spot bg" style="background-image: url('{{ hotel.hotel_background_image.url }}');">
+            <div class="h-logo h" style="background-image: url('{{ hotel.image.url }}');"></div>
+            <div class="h-text h">
+                <h2>{{ hotel.hotel_name }}</h2>
+                <br>
+                <p><i class="fa-solid fa-location-dot"></i> {{ hotel.location }}</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-bar"><p>Menu</p></section>
+    <section class="menu-items">
+        {% if chowmin_item %}
+            <p class="category">Chowmin Items</p>
+            <div class="main-food">
+                {% for food in chowmin_item %}
+                    <div class="food-div">
+                        <div class="food-img ch1" style="background-image: url('{{ food.food_image.url }}');"></div>
+                        <div class="food-text">
+                            <p class="item-name">{{ food.food_name }}</p>
+                            <p class="price">Rs.{{ food.price }}</p>
+                            {% if username %}
+                                <button class="order-btn" onclick="addToCart({{ food.id }})">Add to Cart</button>
+                            {% else %}
+                                <a href="{% url 'login' %}"><button class="order-btn">Add to Cart</button></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <hr>
+        {% endif %}
+
+        {% if momo_item %}
+            <p class="category">MoMo Items</p>
+            <div class="main-food">
+                {% for food in momo_item %}
+                    <div class="food-div">
+                        <div class="food-img ch1" style="background-image: url('{{ food.food_image.url }}');"></div>
+                        <div class="food-text">
+                            <p class="item-name">{{ food.food_name }}</p>
+                            <p class="price">Rs.{{ food.price }}</p>
+                            {% if username %}
+                                <button class="order-btn" onclick="addToCart({{ food.id }})">Add to Cart</button>
+                            {% else %}
+                                <a href="{% url 'login' %}"><button class="order-btn">Add to Cart</button></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <hr>
+        {% endif %}
+
+        {% if chicken_item %}
+            <p class="category">Chicken Items</p>
+            <div class="main-food">
+                {% for food in chicken_item %}
+                    <div class="food-div">
+                        <div class="food-img ch1" style="background-image: url('{{ food.food_image.url }}');"></div>
+                        <div class="food-text">
+                            <p class="item-name">{{ food.food_name }}</p>
+                            <p class="price">Rs.{{ food.price }}</p>
+                            {% if username %}
+                                <button class="order-btn" onclick="addToCart({{ food.id }})">Add to Cart</button>
+                            {% else %}
+                                <a href="{% url 'login' %}"><button class="order-btn">Add to Cart</button></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <hr>
+        {% endif %}
+
+        {% if fryrice_item %}
+            <p class="category">Fry-Rice Items</p>
+            <div class="main-food">
+                {% for food in fryrice_item %}
+                    <div class="food-div">
+                        <div class="food-img ch1" style="background-image: url('{{ food.food_image.url }}');"></div>
+                        <div class="food-text">
+                            <p class="item-name">{{ food.food_name }}</p>
+                            <p class="price">Rs.{{ food.price }}</p>
+                            {% if username %}
+                                <button class="order-btn" onclick="addToCart({{ food.id }})">Add to Cart</button>
+                            {% else %}
+                                <a href="{% url 'login' %}"><button class="order-btn">Add to Cart</button></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <hr>
+        {% endif %}
+
+        {% if salad_item %}
+            <p class="category">Salad Items</p>
+            <div class="main-food">
+                {% for food in salad_item %}
+                    <div class="food-div">
+                        <div class="food-img ch1" style="background-image: url('{{ food.food_image.url }}');"></div>
+                        <div class="food-text">
+                            <p class="item-name">{{ food.food_name }}</p>
+                            <p class="price">Rs.{{ food.price }}</p>
+                            {% if username %}
+                                <button class="order-btn" onclick="addToCart({{ food.id }})">Add to Cart</button>
+                            {% else %}
+                                <a href="{% url 'login' %}"><button class="order-btn">Add to Cart</button></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <hr>
+        {% endif %}
+
+        {% if special_item %}
+            <p class="category">{{ hotel.hotel_name }} Special</p>
+            <div class="main-food">
+                {% for food in special_item %}
+                    <div class="food-div">
+                        <div class="food-img ch1" style="background-image: url('{{ food.food_image.url }}');"></div>
+                        <div class="food-text">
+                            <p class="item-name">{{ food.food_name }}</p>
+                            <p class="price">Rs.{{ food.price }}</p>
+                            {% if username %}
+                                <button class="order-btn" onclick="addToCart({{ food.id }})">Add to Cart</button>
+                            {% else %}
+                                <a href="{% url 'login' %}"><button class="order-btn">Add to Cart</button></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <hr>
+        {% endif %}
+    </section>
+
+    <section class="contact" id="contact">
+        <ul class="contact-items"><p>WE'RE SwadTrip</p>
+            <li class="a">About Us</li>
+            <li class="a">Delivery Charges</li>
+        </ul>
+        <hr>
+        <ul class="contact-items"><p>GET HELP</p>
+            <li class="a">How to Order?</li>
+            <li class="a">FAQs</li>
+            <li class="a">Contact Us</li>
+        </ul>
+        <hr>
+        <ul class="contact-items"><p>REACH US</p>
+            <li>We are initially serving in Surkhet and</li>
+            <li>studying to expand our reach in</li>
+            <li class="b">other major cities across Nepal.</li>
+            <p>Contact details</p>
+            <li>98XXXXXXXX, 053-XXXXX</li>
+            <li>+977-XXXXXXXXX</li>
+        </ul>
+    </section>
+
+    <footer>
+        <hr>
+        <p class="copyright">&copy; SwadTrip Pvt. Ltd. All Rights Reserved.</p>
+    </footer>
+
+    <div id="popup" style="position: fixed; bottom: 20px; right: 20px; background: #28a745; color: white; padding: 12px 20px; border-radius: 5px; display: none; z-index: 1000;"></div>
+</body>
+<script>
+function addToCart(foodId) {
+    fetch(`/add/${foodId}/`)
+        .then(async (response) => {
+            const data = await response.json();
+            if (response.ok) {
+                showPopup(data.message, true);
+                return;
+            }
+
+            showPopup(data.message || 'Unable to add item to cart.', false);
+            if (response.status === 401 && data.redirect_url) {
+                window.location.href = data.redirect_url;
+            }
+        })
+        .catch(() => {
+            showPopup('Something went wrong. Please try again.', false);
+        });
+}
+
+function showPopup(message, success) {
+    const popup = document.getElementById('popup');
+    popup.textContent = message;
+    popup.style.background = success ? '#28a745' : '#d9534f';
+    popup.style.display = 'block';
+
+    setTimeout(() => {
+        popup.style.display = 'none';
+    }, 2500);
+}
+</script>
+</html>

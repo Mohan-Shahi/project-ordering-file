@@ -1,0 +1,40 @@
+﻿{% if messages %}
+    {% for message in messages %}
+        <div style="max-width: 900px; margin: 16px auto 0; padding: 12px 16px; border-radius: 12px; background: #fff4e5; color: #8a5200; font-family: Arial, sans-serif;">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div style="max-width: 900px; margin: 30px auto; font-family: Arial, sans-serif;">
+    <div style="background: #ffffff; border: 1px solid #eadfce; border-radius: 18px; padding: 24px; box-shadow: 0 18px 40px rgba(31, 41, 55, 0.08);">
+        <p style="margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; color: #6b7280;">Checkout</p>
+        <h2 style="margin: 0 0 12px;">Confirm your order</h2>
+
+        <p><strong>Hotel:</strong> {{ order.hotel.hotel_name }}</p>
+        <p><strong>Order ID:</strong> #{{ order.id }}</p>
+
+        <hr style="margin: 18px 0; border: 0; border-top: 1px solid #eee4d6;">
+
+        {% for item in items %}
+            <div style="display:flex; justify-content:space-between; gap:16px; padding: 10px 0; border-bottom: 1px solid #f3eadf;">
+                <div>
+                    <strong>{{ item.food.food_name }}</strong>
+                    <div style="color:#6b7280;">Quantity: {{ item.quantity }}</div>
+                </div>
+                <div>Rs {{ item.total_price }}</div>
+            </div>
+        {% endfor %}
+
+        <div style="display:flex; justify-content:space-between; gap:16px; margin-top:18px; font-size: 20px; font-weight: 700;">
+            <span>Total</span>
+            <span>Rs {{ total }}</span>
+        </div>
+
+        <form method="POST" action="{% url 'place_order' %}" style="margin-top: 24px; display:flex; gap:12px; flex-wrap:wrap;">
+            {% csrf_token %}
+            <button type="submit" style="padding: 12px 18px; border: 0; border-radius: 12px; background: #111827; color: #fff; font-weight: 700; cursor: pointer;">Confirm Order</button>
+            <a href="{% url 'cart' %}" style="padding: 12px 18px; border-radius: 12px; background: #f3f4f6; color: #111827; font-weight: 700; text-decoration: none;">Back to Cart</a>
+        </form>
+    </div>
+</div>

@@ -35,6 +35,9 @@
         <div class="auth">
             {% if username %}
             <div style="display: flex; ">
+                <a href="{% url 'cart' %}" style="margin-left:20px;">
+                  🛒 Cart
+              </a>
                 <div class="user" style="display:  flex; gap: 10px; margin-right: 20px ;align-items: center; flex-direction: column; margin-bottom: 5px;">
                     <i class="ri-user-fill" style="border: 1px solid rgb(210, 210, 210); padding: 10px; border-radius: 50%; background-color: rgb(224, 224, 224); font-size: 10px;"></i> <p style="  font-family: Arial, Helvetica, sans-serif;"> {{ username }}</p>
                 </div>
@@ -81,30 +84,12 @@
 </section>
 
 <section class="spot-cart" id="spot-cart" >
-    <div class="spot one">
-            <a href="{% url 'kausik' %}" class="btn-menu">Explore Menu</a>
+    {% for hotel in hotel %}
+    <div class="spot one" style="background-image: url('{{ hotel.image.url }}');">
+            <a href="{% url 'hotel_detail' hotel.id %}" class="btn-menu">Explore Menu</a>
     </div>
-    <div class="spot two">
-        <a href="{% url 'swadghar' %}" class="btn-menu">Explore Menu</a>
-    </div>
-    <div class="spot three">
-        <a href="{% url 'suva' %}" class="btn-menu">Explore Menu</a>
-    </div>
-    <div class="spot four">
-        <a href="{% url 'siddhartha' %}" class="btn-menu">Explore Menu</a>
-    </div>
-    <div class="spot five">
-        <<a href="{% url 'sinka' %}" class="btn-menu">Explore Menu</a>
-    </div>
-    <div class="spot six">
-        <a href="{% url 'chakatti' %}" class="btn-menu">Explore Menu</a>
-    </div>
-    <div class="spot seven">
-        <a href="{% url 'chiyaguff' %}" class="btn-menu">Explore Menu</a>
-    </div>
-    <div class="spot eight">
-       <a href="{% url 'chiyachautari' %}" class="btn-menu">Explore Menu</a>
-    </div>
+    
+    {% endfor %}
 </section>
 
 {#  about us section  #}

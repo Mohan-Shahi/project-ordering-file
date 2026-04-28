@@ -1,0 +1,15 @@
+<h1>Rider Registration</h1>
+
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <input type="text" name="name" placeholder="Name">
+  <input type="email" name="email" placeholder="Email">
+
+  <input type="file" name="national_id_image">
+  <input type="file" name="driving_license_image">
+
+  <input type="password" name="password" placeholder="Password">
+
+  <button type="submit">Register</button>
+</form>

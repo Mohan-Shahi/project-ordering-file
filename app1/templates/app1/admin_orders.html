@@ -1,0 +1,111 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders</title>
+    <link rel="stylesheet" href="{% static 'app1/admin_orders.css' %}">
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Admin Orders</p>
+                <h1>Assign riders and update delivery status</h1>
+            </div>
+            <div class="topbar-actions">
+                <div class="user-chip">Superuser: {{ superuser_name }}</div>
+                <a class="secondary-btn" href="{% url 'admin_panel' %}">Dashboard</a>
+                <a class="secondary-btn" href="{% url 'logout' %}">Logout</a>
+            </div>
+        </header>
+
+        {% if messages %}
+            <section class="messages">
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        <section class="panel">
+            <div class="panel-head">
+                <div>
+                    <p class="eyebrow">Order Management</p>
+                    <h2>All orders</h2>
+                </div>
+            </div>
+
+            <div class="orders-grid">
+                {% for order in orders %}
+                    <article class="order-card">
+                        <div class="order-card-head">
+                            <div>
+                                <h3>Order #{{ order.id }}</h3>
+                                <p>{{ order.customer.username }} from {{ order.hotel.hotel_name }}</p>
+                            </div>
+                            <span class="badge {{ order.status }}">{{ order.get_status_display }}</span>
+                        </div>
+
+                        <div class="order-meta">
+                            <div>
+                                <span>Created</span>
+                                <strong>{{ order.created_at|date:'M d, Y H:i' }}</strong>
+                            </div>
+                            <div>
+                                <span>Total</span>
+                                <strong>Rs {{ order.total_price }}</strong>
+                            </div>
+                            <div>
+                                <span>Current Rider</span>
+                                <strong>{% if order.rider %}{{ order.rider.name }}{% else %}Not assigned{% endif %}</strong>
+                            </div>
+                        </div>
+
+                        <div class="items-box">
+                            <p class="section-title">Items</p>
+                            <ul>
+                                {% for item in order.orderitem_set.all %}
+                                    <li>
+                                        <span>{{ item.food.food_name }}</span>
+                                        <span>{{ item.quantity }} pcs</span>
+                                    </li>
+                                {% empty %}
+                                    <li><span>No items found</span></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                        <form method="post" action="{% url 'admin_update_order' order.id %}" class="update-form">
+                            {% csrf_token %}
+                            <label>
+                                <span>Status</span>
+                                <select name="status">
+                                    {% for value, label in status_choices %}
+                                        <option value="{{ value }}" {% if order.status == value %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+
+                            <label>
+                                <span>Assign Rider</span>
+                                <select name="rider_id">
+                                    <option value="">Not assigned</option>
+                                    {% for rider in riders %}
+                                        <option value="{{ rider.id }}" {% if order.rider_id == rider.id %}selected{% endif %}>{{ rider.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+
+                            <button type="submit" class="primary-btn">Save Changes</button>
+                        </form>
+                    </article>
+                {% empty %}
+                    <div class="empty-state">No orders available.</div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</body>
+</html>

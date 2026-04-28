@@ -1,20 +1,25 @@
-from django.shortcuts import redirect, render
+﻿from functools import wraps
+
+from django.shortcuts import redirect
 
 
 def redirect_if_logged_in(view_func):
-    def get_id(request):
-        if request.session.get('user_id'):
-            return redirect('landing')   
-        return view_func(request)
-    return get_id
+    @wraps(view_func)
+    def wrapper(request, *args, **kwargs):
+        if request.user.is_authenticated and request.user.is_superuser:
+            return redirect('admin_panel')
+        if request.session.get('customer_id'):
+            return redirect('landing')
+        return view_func(request, *args, **kwargs)
 
+    return wrapper
 
 
 def noentry_order(view_func):
-    def get_id(request):
-        if request.session.get('user_id'):
-            username = request.session.get('user_username')
-            return render(request,'app1/order.html',{'username':username})
+    @wraps(view_func)
+    def wrapper(request, *args, **kwargs):
+        if request.session.get('customer_id'):
+            return view_func(request, *args, **kwargs)
         return redirect('login')
-    return get_id
 
+    return wrapper

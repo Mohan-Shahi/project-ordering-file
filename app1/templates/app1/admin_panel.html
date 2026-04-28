@@ -1,0 +1,109 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{% static 'app1/admin_panel.css' %}">
+</head>
+<body>
+    <div class="page">
+        <aside class="sidebar">
+            <div>
+                <p class="eyebrow">Control Room</p>
+                <h1>Delivery Admin</h1>
+            </div>
+            <nav class="sidebar-nav">
+                <a class="active" href="{% url 'admin_panel' %}">Dashboard</a>
+                <a href="{% url 'admin_order' %}">Orders</a>
+                <a href="/admin/">Django Admin</a>
+            </nav>
+            <div class="sidebar-card">
+                <p>Signed in as</p>
+                <strong>{{ superuser_name }}</strong>
+                <a href="{% url 'logout' %}">Logout</a>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="hero">
+                <div>
+                    <p class="eyebrow">Admin Dashboard</p>
+                    <h2>Order summary and delivery overview</h2>
+                    <p class="muted">Track every order stage, rider availability, and recent activity from one page.</p>
+                </div>
+                <a class="primary-btn" href="{% url 'admin_order' %}">Manage Orders</a>
+            </header>
+
+            {% if messages %}
+                <section class="messages">
+                    {% for message in messages %}
+                        <div class="message">{{ message }}</div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+
+            <section class="stats-grid">
+                <article class="stat-card total"><p>Total Orders</p><strong>{{ total_orders }}</strong></article>
+                <article class="stat-card pending"><p>Pending</p><strong>{{ pending }}</strong></article>
+                <article class="stat-card accepted"><p>Accepted</p><strong>{{ accepted }}</strong></article>
+                <article class="stat-card completed"><p>Completed</p><strong>{{ completed }}</strong></article>
+                <article class="stat-card cancelled"><p>Cancelled</p><strong>{{ cancelled }}</strong></article>
+            </section>
+
+            <section class="stats-grid secondary-grid">
+                <article class="stat-card riders"><p>Approved Riders</p><strong>{{ approved_riders }}</strong></article>
+                <article class="stat-card riders-pending"><p>Pending Riders</p><strong>{{ pending_riders }}</strong></article>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <p class="eyebrow">Recent Orders</p>
+                        <h3>Latest activity</h3>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Customer</th>
+                                <th>Hotel</th>
+                                <th>Items</th>
+                                <th>Status</th>
+                                <th>Rider</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in recent_orders %}
+                                <tr>
+                                    <td>#{{ order.id }}</td>
+                                    <td>{{ order.customer.username }}</td>
+                                    <td>{{ order.hotel.hotel_name }}</td>
+                                    <td>
+                                        {% for item in order.orderitem_set.all %}
+                                            {{ item.food.food_name }} x {{ item.quantity }}{% if not forloop.last %}, {% endif %}
+                                        {% empty %}
+                                            No items
+                                        {% endfor %}
+                                    </td>
+                                    <td><span class="badge {{ order.status }}">{{ order.get_status_display }}</span></td>
+                                    <td>{% if order.rider %}{{ order.rider.name }}{% else %}Not assigned{% endif %}</td>
+                                    <td>Rs {{ order.total_price }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="7" class="empty-row">No orders available.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

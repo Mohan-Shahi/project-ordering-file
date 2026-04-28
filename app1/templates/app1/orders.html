@@ -1,0 +1,45 @@
+﻿{% if messages %}
+    {% for message in messages %}
+        <div style="max-width: 900px; margin: 16px auto 0; padding: 12px 16px; border-radius: 12px; background: #fff4e5; color: #8a5200; font-family: Arial, sans-serif;">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="container">
+  <h2>Your Orders</h2>
+
+  {% for order in orders %}
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; gap: 16px; align-items: center;">
+        <div>
+          <h3>Order #{{ order.id }}</h3>
+          <p><strong>Hotel:</strong> {{ order.hotel.hotel_name }}</p>
+        </div>
+        <span class="status {{ order.status }}">{{ order.get_status_display }}</span>
+      </div>
+
+      <p><strong>Items:</strong></p>
+      {% for item in order.orderitem_set.all %}
+        <p>{{ item.food.food_name }} x {{ item.quantity }}</p>
+      {% endfor %}
+
+      <p><strong>Total:</strong> Rs {{ order.total_price }}</p>
+
+      {% if order.rider %}
+        <p><strong>Assigned Rider:</strong> {{ order.rider.name }}</p>
+      {% endif %}
+
+      {% if order.status == 'pending' %}
+        <form method="post" action="{% url 'cancel_order_customer' order.id %}">
+          {% csrf_token %}
+          <button class="btn btn-danger" type="submit">Cancel Order</button>
+        </form>
+      {% endif %}
+    </div>
+  {% empty %}
+    <div class="card">
+      <p>No orders yet.</p>
+    </div>
+  {% endfor %}
+</div>

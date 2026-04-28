@@ -1,0 +1,61 @@
+﻿{% if messages %}
+    {% for message in messages %}
+        <div style="max-width: 900px; margin: 16px auto 0; padding: 12px 16px; border-radius: 12px; background: #fff4e5; color: #8a5200; font-family: Arial, sans-serif;">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="container">
+  <h2>Your Cart</h2>
+
+  {% if order %}
+    <p><strong>Hotel:</strong> {{ order.hotel.hotel_name }}</p>
+  {% endif %}
+
+  {% if items %}
+    {% for item in items %}
+      <div class="card">
+        <div>
+          <h3>{{ item.food.food_name }}</h3>
+          <img src="{{ item.food.food_image.url }}" alt="{{ item.food.food_name }}" width="100">
+        </div>
+
+        <p>Price: Rs {{ item.food.price }}</p>
+        <p>Quantity: {{ item.quantity }}</p>
+
+        <div style="display:flex; gap:10px; flex-wrap: wrap;">
+          <form method="post" action="{% url 'increase_quantity' item.id %}">
+            {% csrf_token %}
+            <button class="btn btn-primary" type="submit">+</button>
+          </form>
+
+          <form method="post" action="{% url 'decrease_quantity' item.id %}">
+            {% csrf_token %}
+            <button class="btn btn-gray" type="submit">-</button>
+          </form>
+
+          <form method="post" action="{% url 'remove_item' item.id %}">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Remove</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+
+    <div class="card">
+      <h3>Total: Rs {{ total }}</h3>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="{% url 'checkout' %}" class="btn btn-success" style="display:inline-block; text-decoration:none;">Proceed to Checkout</a>
+        <a href="{% url 'landing' %}" class="btn btn-gray" style="display:inline-block; text-decoration:none;">Continue Shopping</a>
+      </div>
+    </div>
+  {% else %}
+    <div class="card">
+      <h3>You need to add foods first.</h3>
+      <a href="{% url 'landing' %}">
+        <button class="btn btn-success">Let's explore</button>
+      </a>
+    </div>
+  {% endif %}
+</div>
